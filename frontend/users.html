@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thành viên – Nhóm việc</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="common.js" defer></script>
+    <script src="users.js" defer></script>
+</head>
+<body>
+    <header id="siteHeader"></header>
+
+    <main class="wrap">
+        <div class="section-head row">
+            <div>
+                <h1>Thành viên nhóm</h1>
+                <p id="usersInfo" aria-live="polite">Đang tải…</p>
+            </div>
+            <div class="field search-field" style="min-width:min(320px,100%)">
+                <label for="userSearch">Tìm thành viên</label>
+                <input type="search" id="userSearch" placeholder="Tên, email, chức danh…" autocomplete="off">
+            </div>
+        </div>
+
+        <p id="adminNote" class="notice" hidden>Bạn là quản trị viên: có thể đổi quyền và xóa tài khoản (không thể tự đổi quyền hoặc tự xóa chính mình).</p>
+
+        <div class="table-wrap">
+            <table class="data-table" id="usersTable">
+                <caption class="sr-only">Danh sách thành viên</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Thành viên</th>
+                        <th scope="col" class="adm-col" hidden>Email</th>
+                        <th scope="col">Chức danh</th>
+                        <th scope="col">Quyền</th>
+                        <th scope="col">Việc phụ trách</th>
+                        <th scope="col" class="col-actions adm-col" hidden>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody id="userBody"></tbody>
+            </table>
+        </div>
+        <div id="usersEmpty" class="empty-state" hidden>
+            <p class="empty-title">Không tìm thấy thành viên</p>
+            <p>Thử đổi từ khóa tìm kiếm.</p>
+        </div>
+    </main>
+
+    <footer class="site-footer"><div class="wrap"><p>Dữ liệu được lưu trong cơ sở dữ liệu SQLite trên máy chủ của dự án.</p><p>&copy; 2026 Nhóm việc</p></div></footer>
+</body>
+</html>

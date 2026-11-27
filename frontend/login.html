@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Đăng nhập hoặc đăng ký tài khoản Nhóm việc – quản lý bài tập nhóm.">
+    <title>Đăng nhập – Nhóm việc</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="common.js" defer></script>
+    <script src="login.js" defer></script>
+</head>
+<body class="auth-page">
+    <main class="auth-wrap">
+        <a href="login.html" class="brand auth-brand" aria-label="Nhóm việc">
+            <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>Nhóm việc</span>
+        </a>
+        <p class="auth-tagline">Phân công, theo dõi tiến độ và hạn nộp bài tập nhóm.</p>
+
+        <div class="auth-card">
+            <div class="tabs" role="tablist" aria-label="Đăng nhập hoặc đăng ký">
+                <button type="button" role="tab" id="tabLogin" class="tab active" aria-selected="true" aria-controls="panelLogin">Đăng nhập</button>
+                <button type="button" role="tab" id="tabRegister" class="tab" aria-selected="false" aria-controls="panelRegister" tabindex="-1">Đăng ký</button>
+            </div>
+
+            <!-- ===== ĐĂNG NHẬP ===== -->
+            <section id="panelLogin" role="tabpanel" aria-labelledby="tabLogin">
+                <form id="loginForm" novalidate>
+                    <div class="field">
+                        <label for="l-email">Email</label>
+                        <input id="l-email" name="email" type="email" autocomplete="username" placeholder="ten@example.com">
+                        <p class="field-error" data-error-for="email"></p>
+                    </div>
+                    <div class="field">
+                        <label for="l-pass">Mật khẩu</label>
+                        <input id="l-pass" name="matKhau" type="password" autocomplete="current-password">
+                        <p class="field-error" data-error-for="matKhau"></p>
+                    </div>
+                    <label class="check"><input type="checkbox" data-toggle-password> Hiện mật khẩu</label>
+                    <p class="form-error" id="loginError" role="alert" hidden></p>
+                    <button type="submit" class="btn btn-primary btn-block" id="loginBtn">Đăng nhập</button>
+                </form>
+
+                <div class="demo-box">
+                    <p class="small muted">Tài khoản dùng thử (dữ liệu mẫu) – bấm để điền sẵn:</p>
+                    <div class="demo-actions">
+                        <button type="button" class="btn btn-ghost" data-demo="minhanh@example.com|Admin@123">Quản trị viên</button>
+                        <button type="button" class="btn btn-ghost" data-demo="quocbao@example.com|Member@123">Thành viên</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== ĐĂNG KÝ ===== -->
+            <section id="panelRegister" role="tabpanel" aria-labelledby="tabRegister" hidden>
+                <form id="registerForm" novalidate>
+                    <div class="field">
+                        <label for="r-name">Họ và tên <span class="req" aria-hidden="true">*</span></label>
+                        <input id="r-name" name="hoTen" type="text" maxlength="40" autocomplete="name" placeholder="VD: Nguyễn Văn An">
+                        <p class="field-error" data-error-for="hoTen"></p>
+                    </div>
+                    <div class="field">
+                        <label for="r-email">Email <span class="req" aria-hidden="true">*</span></label>
+                        <input id="r-email" name="email" type="email" maxlength="120" autocomplete="email" placeholder="ten@example.com">
+                        <p class="field-error" data-error-for="email"></p>
+                    </div>
+                    <div class="field">
+                        <label for="r-pass">Mật khẩu <span class="req" aria-hidden="true">*</span></label>
+                        <input id="r-pass" name="matKhau" type="password" maxlength="72" autocomplete="new-password" aria-describedby="passHint">
+                        <p class="hint" id="passHint">Ít nhất 8 ký tự, gồm cả chữ và số.</p>
+                        <p class="field-error" data-error-for="matKhau"></p>
+                    </div>
+                    <div class="field">
+                        <label for="r-pass2">Nhập lại mật khẩu <span class="req" aria-hidden="true">*</span></label>
+                        <input id="r-pass2" name="nhapLai" type="password" maxlength="72" autocomplete="new-password">
+                        <p class="field-error" data-error-for="nhapLai"></p>
+                    </div>
+                    <label class="check"><input type="checkbox" data-toggle-password> Hiện mật khẩu</label>
+                    <p class="form-error" id="registerError" role="alert" hidden></p>
+                    <button type="submit" class="btn btn-primary btn-block" id="registerBtn">Tạo tài khoản</button>
+                </form>
+            </section>
+        </div>
+        <p class="auth-foot small muted">&copy; 2026 Nhóm việc · Dữ liệu lưu trong cơ sở dữ liệu của máy chủ.</p>
+    </main>
+</body>
+</html>

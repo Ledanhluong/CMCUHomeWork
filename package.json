@@ -1,0 +1,16 @@
+{
+  "name": "quan-ly-bai-tap-nhom",
+  "version": "2.0.0",
+  "description": "Nhóm việc – Quản lý bài tập nhóm (frontend + backend Node.js + database SQLite)",
+  "private": true,
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning backend/server.js",
+    "dev": "node --watch --disable-warning=ExperimentalWarning backend/server.js",
+    "reset-db": "node --disable-warning=ExperimentalWarning backend/reset-db.js",
+    "test": "node --disable-warning=ExperimentalWarning --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}

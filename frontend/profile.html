@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tài khoản – Nhóm việc</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="common.js" defer></script>
+    <script src="profile.js" defer></script>
+</head>
+<body>
+    <header id="siteHeader"></header>
+
+    <main class="wrap">
+        <div class="section-head">
+            <h1>Tài khoản của bạn</h1>
+            <p>Xem và cập nhật thông tin cá nhân, đổi mật khẩu.</p>
+        </div>
+
+        <div class="two-col">
+            <section class="panel" aria-labelledby="infoTitle">
+                <div class="panel-head">
+                    <span id="profileAvatar"></span>
+                    <div>
+                        <h2 id="infoTitle">Thông tin cá nhân</h2>
+                        <p class="muted small">Quyền: <span id="roleBadge" class="role-badge"></span> · Tham gia: <span id="joinedAt"></span></p>
+                    </div>
+                </div>
+                <form id="profileForm" novalidate>
+                    <div class="field">
+                        <label for="p-email">Email (dùng để đăng nhập)</label>
+                        <input id="p-email" type="email" readonly>
+                    </div>
+                    <div class="field">
+                        <label for="p-name">Họ và tên <span class="req" aria-hidden="true">*</span></label>
+                        <input id="p-name" name="hoTen" type="text" maxlength="40" autocomplete="name">
+                        <p class="field-error" data-error-for="hoTen"></p>
+                    </div>
+                    <div class="field">
+                        <label for="p-title">Chức danh trong nhóm</label>
+                        <input id="p-title" name="chucDanh" type="text" maxlength="30" placeholder="VD: Lập trình, Thiết kế…">
+                        <p class="field-error" data-error-for="chucDanh"></p>
+                    </div>
+                    <div class="field">
+                        <label for="p-phone">Số điện thoại</label>
+                        <input id="p-phone" name="soDienThoai" type="tel" maxlength="16" placeholder="VD: 0912345678" autocomplete="tel">
+                        <p class="field-error" data-error-for="soDienThoai"></p>
+                    </div>
+                    <button type="submit" class="btn btn-primary" id="profileBtn">Lưu thay đổi</button>
+                </form>
+            </section>
+
+            <section class="panel" aria-labelledby="pwTitle">
+                <h2 id="pwTitle">Đổi mật khẩu</h2>
+                <p class="muted small">Sau khi đổi, các thiết bị khác đang đăng nhập sẽ bị đăng xuất.</p>
+                <form id="passwordForm" novalidate>
+                    <div class="field">
+                        <label for="w-old">Mật khẩu hiện tại</label>
+                        <input id="w-old" name="matKhauCu" type="password" autocomplete="current-password">
+                        <p class="field-error" data-error-for="matKhauCu"></p>
+                    </div>
+                    <div class="field">
+                        <label for="w-new">Mật khẩu mới</label>
+                        <input id="w-new" name="matKhauMoi" type="password" maxlength="72" autocomplete="new-password">
+                        <p class="hint">Ít nhất 8 ký tự, gồm cả chữ và số.</p>
+                        <p class="field-error" data-error-for="matKhauMoi"></p>
+                    </div>
+                    <div class="field">
+                        <label for="w-new2">Nhập lại mật khẩu mới</label>
+                        <input id="w-new2" name="nhapLai" type="password" maxlength="72" autocomplete="new-password">
+                        <p class="field-error" data-error-for="nhapLai"></p>
+                    </div>
+                    <button type="submit" class="btn btn-primary" id="passwordBtn">Đổi mật khẩu</button>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer"><div class="wrap"><p>Dữ liệu được lưu trong cơ sở dữ liệu SQLite trên máy chủ của dự án.</p><p>&copy; 2026 Nhóm việc</p></div></footer>
+</body>
+</html>

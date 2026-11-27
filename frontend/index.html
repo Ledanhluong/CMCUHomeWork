@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Quản lý bài tập nhóm: phân công, theo dõi tiến độ và hạn nộp cho từng thành viên.">
+    <title>Công việc – Nhóm việc</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="common.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#bang-viec">Bỏ qua đến bảng công việc</a>
+
+    <!-- ===== THANH ĐIỀU HƯỚNG (vẽ bởi common.js) ===== -->
+    <header id="siteHeader"></header>
+
+    <main class="wrap">
+        <!-- ===== TỔNG QUAN / THỐNG KÊ ===== -->
+        <section id="tong-quan" aria-labelledby="overview-title">
+            <div class="section-head">
+                <h1 id="overview-title">Tiến độ bài tập nhóm</h1>
+                <p id="todayText"></p>
+            </div>
+
+            <div class="overview">
+                <div class="progress-panel">
+                    <div class="ring" id="ring" role="img" aria-label="Tiến độ chung">
+                        <span id="ringValue">0%</span>
+                    </div>
+                    <div>
+                        <h2>Tiến độ chung</h2>
+                        <p id="ringText" class="muted"></p>
+                    </div>
+                </div>
+
+                <dl class="figures" aria-label="Số liệu nhanh">
+                    <div class="figure"><dt>Tổng công việc</dt><dd id="statTotal">0</dd></div>
+                    <div class="figure"><dt>Đang thực hiện</dt><dd id="statDoing">0</dd></div>
+                    <div class="figure warn"><dt>Sắp đến hạn (≤ 3 ngày)</dt><dd id="statSoon">0</dd></div>
+                    <div class="figure danger"><dt>Quá hạn</dt><dd id="statLate">0</dd></div>
+                </dl>
+
+                <div class="workload">
+                    <h2>Khối lượng theo thành viên</h2>
+                    <p class="muted small">Công việc chưa xong. Bấm tên để lọc.</p>
+                    <ul id="workload"></ul>
+                </div>
+            </div>
+
+            <div class="overview overview-2">
+                <div class="workload">
+                    <h2>Phân bố theo trạng thái</h2>
+                    <p class="muted small">Bấm một dòng để lọc theo trạng thái.</p>
+                    <ul id="statusStats" class="bar-list"></ul>
+                </div>
+                <div class="workload">
+                    <h2>Tiến độ theo môn học</h2>
+                    <p class="muted small">Tiến độ trung bình và số việc đã xong.</p>
+                    <ul id="subjectStats" class="bar-list"></ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== BẢNG VIỆC ===== -->
+        <section id="bang-viec" class="board-section" aria-labelledby="board-title">
+            <div class="section-head row">
+                <div>
+                    <h2 id="board-title">Công việc</h2>
+                    <p id="resultInfo" aria-live="polite"></p>
+                </div>
+                <div class="head-actions">
+                    <div class="view-switch" role="group" aria-label="Kiểu hiển thị">
+                        <button type="button" id="viewBoard" class="seg active" aria-pressed="true">Bảng cột</button>
+                        <button type="button" id="viewList" class="seg" aria-pressed="false">Danh sách</button>
+                    </div>
+                    <button type="button" id="addBtn" class="btn btn-primary">+ Thêm công việc</button>
+                </div>
+            </div>
+
+            <div class="toolbar" role="search">
+                <div class="field search-field">
+                    <label for="searchInput">Tìm kiếm</label>
+                    <input type="search" id="searchInput" placeholder="Tên việc, môn học, ghi chú, người làm…  (phím /)" autocomplete="off">
+                </div>
+                <div class="field">
+                    <label for="filterMember">Người phụ trách</label>
+                    <select id="filterMember"><option value="">Tất cả</option></select>
+                </div>
+                <div class="field">
+                    <label for="filterSubject">Môn học</label>
+                    <select id="filterSubject"><option value="">Tất cả</option></select>
+                </div>
+                <div class="field">
+                    <label for="filterStatus">Trạng thái</label>
+                    <select id="filterStatus">
+                        <option value="">Tất cả</option>
+                        <option value="Cần làm">Cần làm</option>
+                        <option value="Đang làm">Đang làm</option>
+                        <option value="Chờ duyệt">Chờ duyệt</option>
+                        <option value="Hoàn thành">Hoàn thành</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="filterPriority">Ưu tiên</label>
+                    <select id="filterPriority">
+                        <option value="">Tất cả</option>
+                        <option value="Cao">Cao</option>
+                        <option value="Trung bình">Trung bình</option>
+                        <option value="Thấp">Thấp</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="filterDue">Hạn nộp</label>
+                    <select id="filterDue">
+                        <option value="">Tất cả</option>
+                        <option value="late">Quá hạn</option>
+                        <option value="soon">Trong 3 ngày tới</option>
+                        <option value="week">Trong 7 ngày tới</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="sortSelect">Sắp xếp</label>
+                    <select id="sortSelect">
+                        <option value="han:asc">Hạn nộp gần nhất</option>
+                        <option value="han:desc">Hạn nộp xa nhất</option>
+                        <option value="uuTien:desc">Ưu tiên cao trước</option>
+                        <option value="tienDo:desc">Tiến độ cao → thấp</option>
+                        <option value="tienDo:asc">Tiến độ thấp → cao</option>
+                        <option value="tieuDe:asc">Tên A → Z</option>
+                        <option value="ngayTao:desc">Mới thêm gần đây</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="toolbar-actions">
+                <button type="button" id="clearFilterBtn" class="btn btn-ghost" hidden>Xóa bộ lọc</button>
+                <span class="spacer"></span>
+                <button type="button" id="exportBtn" class="btn btn-ghost">Xuất CSV</button>
+            </div>
+
+            <!-- Kiểu bảng cột -->
+            <div id="boardView" class="board" aria-label="Bảng công việc theo trạng thái"></div>
+
+            <!-- Kiểu danh sách -->
+            <div id="listView" class="table-wrap" hidden>
+                <table class="data-table">
+                    <caption class="sr-only">Danh sách công việc nhóm</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col" aria-sort="none"><button type="button" class="sort-btn" data-sort="tieuDe">Công việc</button></th>
+                            <th scope="col">Môn học</th>
+                            <th scope="col">Phụ trách</th>
+                            <th scope="col" aria-sort="none"><button type="button" class="sort-btn" data-sort="han">Hạn nộp</button></th>
+                            <th scope="col" aria-sort="none"><button type="button" class="sort-btn" data-sort="uuTien">Ưu tiên</button></th>
+                            <th scope="col" aria-sort="none"><button type="button" class="sort-btn" data-sort="tienDo">Tiến độ</button></th>
+                            <th scope="col">Trạng thái</th>
+                            <th scope="col" class="col-actions">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody id="taskBody"></tbody>
+                </table>
+            </div>
+
+            <div id="emptyState" class="empty-state" hidden>
+                <p class="empty-title" id="emptyTitle"></p>
+                <p id="emptyText"></p>
+                <button type="button" id="emptyAction" class="btn btn-primary"></button>
+            </div>
+
+            <!-- Phân trang -->
+            <nav id="pager" class="pager" aria-label="Phân trang" hidden>
+                <p id="pagerInfo" class="pager-info" aria-live="polite"></p>
+                <div id="pagerButtons" class="pager-buttons"></div>
+                <div class="pager-size">
+                    <label for="pageSize">Mỗi trang</label>
+                    <select id="pageSize">
+                        <option value="6">6</option>
+                        <option value="10" selected>10</option>
+                        <option value="12">12</option>
+                        <option value="20">20</option>
+                        <option value="50">50</option>
+                    </select>
+                </div>
+            </nav>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <p>Dữ liệu được lưu trong cơ sở dữ liệu SQLite trên máy chủ của dự án.</p>
+            <p>&copy; 2026 Nhóm việc</p>
+        </div>
+    </footer>
+
+    <!-- ===== HỘP THOẠI: THÊM / SỬA CÔNG VIỆC ===== -->
+    <dialog id="taskDialog" aria-labelledby="taskDialogTitle">
+        <form id="taskForm" novalidate>
+            <header class="dialog-head">
+                <h2 id="taskDialogTitle">Thêm công việc</h2>
+                <button type="button" class="icon-btn" data-close aria-label="Đóng">×</button>
+            </header>
+
+            <div class="form-grid">
+                <div class="field full">
+                    <label for="f-tieuDe">Tên công việc <span class="req" aria-hidden="true">*</span></label>
+                    <input id="f-tieuDe" name="tieuDe" type="text" maxlength="80" placeholder="VD: Viết chương 2 – Phân tích yêu cầu" autocomplete="off">
+                    <p class="field-error" data-error-for="tieuDe"></p>
+                </div>
+
+                <div class="field">
+                    <label for="f-monHoc">Môn học <span class="req" aria-hidden="true">*</span></label>
+                    <input id="f-monHoc" name="monHoc" type="text" maxlength="30" list="subjectList" placeholder="VD: Lập trình Web" autocomplete="off">
+                    <datalist id="subjectList"></datalist>
+                    <p class="field-error" data-error-for="monHoc"></p>
+                </div>
+
+                <div class="field">
+                    <label for="f-nguoi">Người phụ trách <span class="req" aria-hidden="true">*</span></label>
+                    <select id="f-nguoi" name="nguoi"></select>
+                    <p class="field-error" data-error-for="nguoi"></p>
+                </div>
+
+                <div class="field">
+                    <label for="f-han">Hạn nộp <span class="req" aria-hidden="true">*</span></label>
+                    <input id="f-han" name="han" type="date">
+                    <p class="field-error" data-error-for="han"></p>
+                </div>
+
+                <div class="field">
+                    <label for="f-uuTien">Mức ưu tiên <span class="req" aria-hidden="true">*</span></label>
+                    <select id="f-uuTien" name="uuTien">
+                        <option value="Cao">Cao</option>
+                        <option value="Trung bình" selected>Trung bình</option>
+                        <option value="Thấp">Thấp</option>
+                    </select>
+                    <p class="field-error" data-error-for="uuTien"></p>
+                </div>
+
+                <div class="field">
+                    <label for="f-trangThai">Trạng thái <span class="req" aria-hidden="true">*</span></label>
+                    <select id="f-trangThai" name="trangThai">
+                        <option value="Cần làm">Cần làm</option>
+                        <option value="Đang làm">Đang làm</option>
+                        <option value="Chờ duyệt">Chờ duyệt</option>
+                        <option value="Hoàn thành">Hoàn thành</option>
+                    </select>
+                    <p class="field-error" data-error-for="trangThai"></p>
+                </div>
+
+                <div class="field">
+                    <label for="f-tienDo">Tiến độ (0 – 100%) <span class="req" aria-hidden="true">*</span></label>
+                    <input id="f-tienDo" name="tienDo" type="text" inputmode="numeric" placeholder="VD: 40" autocomplete="off">
+                    <p class="field-error" data-error-for="tienDo"></p>
+                </div>
+
+                <div class="field full">
+                    <label for="f-ghiChu">Ghi chú <span class="counter" id="noteCount">0/300</span></label>
+                    <textarea id="f-ghiChu" name="ghiChu" rows="3" maxlength="300" placeholder="Yêu cầu, link tài liệu, lưu ý cho người làm…"></textarea>
+                    <p class="field-error" data-error-for="ghiChu"></p>
+                </div>
+            </div>
+
+            <footer class="dialog-foot">
+                <p class="hint"><span class="req" aria-hidden="true">*</span> Trường bắt buộc</p>
+                <span class="spacer"></span>
+                <button type="button" class="btn btn-ghost" data-close>Hủy</button>
+                <button type="submit" class="btn btn-primary" id="saveBtn">Lưu công việc</button>
+            </footer>
+        </form>
+    </dialog>
+
+    <!-- ===== HỘP THOẠI: CHI TIẾT + BÌNH LUẬN ===== -->
+    <dialog id="detailDialog" aria-labelledby="detailTitle">
+        <header class="dialog-head">
+            <h2 id="detailTitle">Chi tiết</h2>
+            <button type="button" class="icon-btn" data-close aria-label="Đóng">×</button>
+        </header>
+        <div id="detailBody" class="detail-body"></div>
+
+        <section class="comments" aria-labelledby="commentsTitle">
+            <h3 id="commentsTitle">Trao đổi</h3>
+            <ul id="commentList" class="comment-list"></ul>
+            <form id="commentForm" class="comment-form" novalidate>
+                <div class="field">
+                    <label for="c-text" class="sr-only">Viết bình luận</label>
+                    <textarea id="c-text" name="noiDung" rows="2" maxlength="500" placeholder="Viết bình luận cho cả nhóm…"></textarea>
+                    <p class="field-error" data-error-for="noiDung"></p>
+                </div>
+                <button type="submit" class="btn btn-primary" id="commentBtn">Gửi</button>
+            </form>
+        </section>
+
+        <footer class="dialog-foot">
+            <span class="spacer"></span>
+            <button type="button" class="btn btn-ghost" data-close>Đóng</button>
+            <button type="button" class="btn btn-primary" id="detailEditBtn">Sửa công việc</button>
+        </footer>
+    </dialog>
+
+    <div id="toastArea" class="toast-area" role="status" aria-live="polite"></div>
+</body>
+</html>
