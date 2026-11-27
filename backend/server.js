@@ -48,3 +48,5 @@ function shutdown() {
 }
 process.on('SIGINT', shutdown);
 process.on('SIGTERM', shutdown);
+app.get('/ping', (req, res) => res.status(200).send('OK'));
+
